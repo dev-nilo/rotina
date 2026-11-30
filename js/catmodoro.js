@@ -4,8 +4,8 @@
 
 import { state, save, now, day } from "./store.js";
 
-/** Um ciclo ultradiano: 90 min de foco e 15 de pausa, em minutos. */
-export const FOCUS = 90;
+/** Um ciclo: 60 min de foco (a hora do Deep Work) e 15 de pausa, em minutos. */
+export const FOCUS = 60;
 export const REST = 15;
 
 /** state.timer = null | { phase: "focus" | "rest", startedAt, endsAt } */
