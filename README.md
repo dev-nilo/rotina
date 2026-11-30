@@ -6,6 +6,7 @@ e *A Sociedade do Cansaço*.
 
 - **Hoje**: o bloco de agora, com um check para o bloco inteiro e os passos só para ler.
   A prioridade do dia aparece no Deep Work e é definida na véspera, às 16:15.
+  A manhã de trabalho tem 1 hora de Deep Work e depois Trabalho controlado até as 11:30.
   Num dia caótico, um link troca a agenda pelas 3 Âncoras.
 - **cat-modoro**: timer de foco (90/15) no Deep Work e nos Estudos.
 - **Duas semanas alternadas** (`WEEKS` em `js/routine.js`): uma com presencial na terça e na quinta, a outra na segunda,

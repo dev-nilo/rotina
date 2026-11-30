@@ -4,7 +4,7 @@
 /** Clima de cada tipo de bloco (pelo id). Qualquer outro bloco é "pessoal". */
 const CLIMATE_OF = {
   wake: "despertar", food: "despertar",
-  deep: "foco", study: "foco", triage: "foco", valley: "foco", exec: "foco",
+  deep: "foco", controlled: "foco", study: "foco", triage: "foco", valley: "foco", exec: "foco",
   train: "movimento", bike: "movimento", bike2: "movimento", society: "movimento", futsal: "movimento",
   english: "foco",
   sunset: "noite",

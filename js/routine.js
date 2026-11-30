@@ -9,7 +9,18 @@
 const AVISA = true;
 const WAKE = ["wake", "06:30", "07:10", "Início", ["Água e 10 min de sol", "Mobilidade + 60 s num pé só", "5 min de respiração e ler 1 ideia"], AVISA];
 const FOOD = ["food", "07:10", "08:00", "Café da manhã", ["30 g de proteína", "Café só no Deep Work"]];
-const DEEP = ["deep", "08:00", "11:30", "Deep Work", ["Celular em outro cômodo", "10 min no papel: lembrar e modelar", "2 × 90 min na prioridade"], AVISA];
+const DEEP_STEPS = ["Celular em outro cômodo", "10 min no papel: lembrar e modelar", "50 min na prioridade"];
+const CONTROLLED_STEPS = ["Tarefas planejadas, uma de cada vez", "Mensagens só às 11:30"];
+/** A manhã de trabalho: 1 hora de Deep Work a partir de `from`, depois Trabalho controlado até `to`. */
+const deepMorning = (from, to = "11:30") => {
+  const [h, m] = from.split(":").map(Number);
+  const mid = `${String(h + 1).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+  return [
+    ["deep", from, mid, "Deep Work", DEEP_STEPS, AVISA],
+    ["controlled", mid, to, "Trabalho controlado", CONTROLLED_STEPS, AVISA],
+  ];
+};
+const DEEP = deepMorning("08:00");
 const TRIAGE = ["triage", "11:30", "12:00", "Mensagens", ["Responder tudo de uma vez", "Menos de 2 min: resolver já", "Fechar todas as abas"], AVISA];
 const LUNCH = ["lunch", "12:00", "13:30", "Almoço", ["Proteína e vegetais", "15 min de sol, sem fone"]];
 const VALLEY = ["valley", "13:30", "15:00", "Operacional", ["Reuniões e tarefas mecânicas", "Critérios escritos antes de decidir", "Pausa de 3 s antes de responder"]];
@@ -20,7 +31,7 @@ const SUNSET = ["sunset", "21:00", "22:30", "Desacelerar", ["Luz baixa e indiret
 
 // Dia em casa: treino das 16:30 às 17:30, logo depois da Execução.
 const EXEC_HOME = ["exec", "15:00", "16:30", "Execução", ["Executar o planejado", "16:15: prioridade de amanhã", "Deixar só esse arquivo aberto"]];
-const HOME_DAY = [WAKE, FOOD, DEEP, TRIAGE, LUNCH, VALLEY, EXEC_HOME];
+const HOME_DAY = [WAKE, FOOD, ...DEEP, TRIAGE, LUNCH, VALLEY, EXEC_HOME];
 const trainHome = (kind, steps) => ["train", "16:30", "17:30", `Treino · ${kind}`, steps, AVISA];
 
 // Dia presencial: 15 km de bike na ida e na volta, treino do meio-dia à uma.
@@ -31,11 +42,11 @@ const officeDay = (kind, steps, { lateWake = false } = {}) => [
     ? [["wake", "07:00", "07:15", "Início", ["Água e 10 min de sol", "Mobilidade 5 min"], AVISA],
        ["food", "07:15", "07:35", "Café da manhã", ["30 g de proteína"]],
        ["bike", "07:35", "08:20", "Bike · ida 15 km", BIKE_TO[4], AVISA],
-       ["deep", "08:20", "11:30", "Deep Work", DEEP[4], AVISA]]
+       ...deepMorning("08:20")]
     : [["wake", "06:30", "06:55", "Início", ["Água e 10 min de sol", "Mobilidade + 60 s num pé só"], AVISA],
        ["food", "06:55", "07:20", "Café da manhã", ["30 g de proteína"]],
        BIKE_TO,
-       ["deep", "08:05", "11:30", "Deep Work", DEEP[4], AVISA]]),
+       ...deepMorning("08:05")]),
   TRIAGE,
   ["train", "12:00", "13:00", `Treino · ${kind}`, steps, AVISA],
   ["lunch", "13:00", "13:45", "Almoço", ["Marmita: proteína e carboidrato"]],
@@ -72,7 +83,7 @@ const evening = (weekday, from) => ({
 const HOME_WEDNESDAY = [
   ["wake", "07:15", "07:35", "Início", ["Água e 10 min de sol", "Mobilidade 5 min"], AVISA],
   ["food", "07:35", "08:00", "Café da manhã", FOOD[4]],
-  DEEP, TRIAGE,
+  ...DEEP, TRIAGE,
   ["lunch", "12:00", "13:30", "Almoço", [...LUNCH[4], "20 min de NSDR"]],
   VALLEY, EXEC_HOME,
 ];
