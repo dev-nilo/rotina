@@ -24,13 +24,13 @@ const DEEP = deepMorning("08:00");
 const TRIAGE = ["triage", "11:30", "12:00", "Mensagens", ["Responder tudo de uma vez", "Menos de 2 min: resolver já", "Fechar todas as abas"], AVISA];
 const LUNCH = ["lunch", "12:00", "13:30", "Almoço", ["Proteína e vegetais", "15 min de sol, sem fone"]];
 const VALLEY = ["valley", "13:30", "15:00", "Operacional", ["Reuniões e tarefas mecânicas", "Critérios escritos antes de decidir", "Pausa de 3 s antes de responder"]];
-const EXEC = ["exec", "15:00", "17:00", "Execução", ["Executar o planejado", "16:15: prioridade de amanhã", "Deixar só esse arquivo aberto"]];
+const EXEC = ["exec", "15:00", "17:00", "Trabalho controlado", ["Fazer o planejado", "16:15: prioridade de amanhã", "Deixar só esse arquivo aberto"]];
 /** Treino do fim de semana, no fim da tarde. */
 const train = (kind, steps) => ["train", "17:15", "18:30", `Treino · ${kind}`, steps, AVISA];
 const SUNSET = ["sunset", "21:00", "22:30", "Desacelerar", ["Luz baixa e indireta", "Sem telas", "Leitura de ficção"], AVISA];
 
-// Dia em casa: treino das 16:30 às 17:30, logo depois da Execução.
-const EXEC_HOME = ["exec", "15:00", "16:30", "Execução", ["Executar o planejado", "16:15: prioridade de amanhã", "Deixar só esse arquivo aberto"]];
+// Dia em casa: treino das 16:30 às 17:30, logo depois do Trabalho controlado da tarde.
+const EXEC_HOME = ["exec", "15:00", "16:30", "Trabalho controlado", ["Fazer o planejado", "16:15: prioridade de amanhã", "Deixar só esse arquivo aberto"]];
 const HOME_DAY = [WAKE, FOOD, ...DEEP, TRIAGE, LUNCH, VALLEY, EXEC_HOME];
 const trainHome = (kind, steps) => ["train", "16:30", "17:30", `Treino · ${kind}`, steps, AVISA];
 

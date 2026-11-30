@@ -208,7 +208,7 @@ function catInline() {
 
 /**
  * Onde mostrar a prioridade no cartão: a de hoje no Deep Work; a de amanhã a partir das 16:15,
- * no bloco da tarde (Execução; no domingo, Lazer e família).
+ * no bloco da tarde (Trabalho controlado; no domingo, Lazer e família).
  */
 function priorityField(b, mo) {
   const wake = state.settings.wake;
