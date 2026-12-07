@@ -4,8 +4,8 @@
 
 import { state, save, now, day } from "./store.js";
 
-/** Um ciclo: 60 min de foco (a hora do Deep Work) e 15 de pausa, em minutos. */
-export const FOCUS = 60;
+/** Um ciclo: 90 min de foco (o Deep Work inteiro) e 15 de pausa, em minutos. */
+export const FOCUS = 90;
 export const REST = 15;
 
 /** state.timer = null | { phase: "focus" | "rest", startedAt, endsAt } */

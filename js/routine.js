@@ -12,12 +12,13 @@ const AVISA = true;
 // (no presencial a bike conta como trabalho e o dia vai até 18h) e o resto para evoluir.
 const WAKE = ["wake", "06:30", "07:00", "Início", ["Água e 10 min de sol", "Mobilidade + 60 s num pé só", "5 min de respiração e ler 1 ideia"], AVISA];
 const BREAKFAST = ["food", "07:00", "08:00", "Café em família", ["30 g de proteína", "Celular fora da mesa", "Café só no Deep Work"], AVISA];
-const DEEP_STEPS = ["Celular em outro cômodo", "10 min no papel: lembrar e modelar", "50 min na prioridade"];
+const DEEP_STEPS = ["Celular em outro cômodo", "10 min no papel: lembrar e modelar", "80 min na prioridade"];
 const CONTROLLED_STEPS = ["Tarefas planejadas, uma de cada vez", "Mensagens só às 11:30"];
-/** A manhã de trabalho: 1 hora de Deep Work a partir de `from`, depois Trabalho controlado até `to`. */
+/** A manhã de trabalho: 90 min de Deep Work a partir de `from`, depois Trabalho controlado até `to`. */
 const deepMorning = (from, to = "11:30") => {
   const [h, m] = from.split(":").map(Number);
-  const mid = `${String(h + 1).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+  const t = h * 60 + m + 90;
+  const mid = `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`;
   return [
     ["deep", from, mid, "Deep Work", DEEP_STEPS, AVISA],
     ["controlled", mid, to, "Trabalho controlado", CONTROLLED_STEPS, AVISA],
