@@ -59,6 +59,9 @@ const PRATO = "150–180 g de proteína · 4–5 colheres de arroz + 1 concha de
  * Quantidades das refeições, presas a blocos que já existem. Devolve linhas de texto.
  * Dia presencial = 30 km de bike: uns 500 kcal a mais, em carboidrato e num lanche extra.
  */
+/** Jantar dos dias úteis; na terça, metade antes do Futsal. */
+const dinner = (weekday) => (weekday === 2 ? `Meio prato antes do jogo, o resto depois: ${PRATO}` : `Jantar: ${PRATO}`);
+
 function foodLines(blockId, weekday, office) {
   if (blockId === "wake" && weekday === 0) return ["Café: 3 ovos + 2 pães integrais + 1 fruta"]; // domingo não tem bloco de café
   if (blockId === "hobby") return ["16:30 · vitamina antes da corrida"]; // sábado
@@ -68,14 +71,15 @@ function foodLines(blockId, weekday, office) {
       triage: ["11:30 · pré-treino: 1 banana + 1 pão"],
       lunch: [`Marmita: ${PRATO}`, "Dia de bike: +100 g de arroz"],
       exec: ["16:30 · lanche antes da volta: pão integral com frango ou a vitamina · 2ª fruta do dia"],
-      tribe: [`Jantar: ${PRATO}`, "Dia de bike: +2 colheres de arroz"],
+      dinner: [dinner(weekday), "Dia de bike: +2 colheres de arroz"],
     }[blockId] ?? [];
   }
   return {
     food: ["3 ovos + 2 pães integrais + 1 fruta"],
     lunch: [PRATO, ...(weekday === 6 ? ["Dia de corrida: +100 g de arroz"] : [])],
     exec: ["15:45 · vitamina: 2 bananas + 1 scoop de whey + 40 g de aveia + 300 ml de leite (a aveia é a fibra da tarde)"],
-    tribe: [`Jantar: ${PRATO}`],
+    tribe: [`Jantar: ${PRATO}`], // sábado
+    dinner: [dinner(weekday)],
     church2: [`Depois do culto, jantar: ${PRATO}`],
   }[blockId] ?? [];
 }

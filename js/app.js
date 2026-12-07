@@ -393,11 +393,11 @@ function settingsScreen() {
     <section class="form">
       <label class="field"><span>Acordar às</span><input type="time" data-setting="wake" value="${clock(0, s.wake)}"></label>
       <div class="field"><span>Dormir às</span><span class="muted num">${clock(AWAKE_SPAN, s.wake)}</span></div>
-      <p class="hint">Nos dias úteis. Na quarta, depois do Futsal, e no fim de semana, 45 min depois. A semana inteira se desloca junto.</p>
+      <p class="hint">Nos dias úteis. Na quarta, depois do Futsal, 30 min depois; no fim de semana, 45 min depois. A semana inteira se desloca junto.</p>
     </section>
     <section class="form">
       <div class="field"><span>Esta semana</span><button class="btn small-btn" data-action="week-flip">${WEEK_LABELS[weekKind(dayKey(), s.weekAnchor)]}</button></div>
-      <p class="hint">As semanas se alternam: presencial ter e qui, depois seg, qua e sex. Nos dias presenciais, bike de 15 km na ida e na volta e treino ao meio-dia; em casa, treino às 16:30. Toque para trocar se a semana estiver invertida.</p>
+      <p class="hint">As semanas se alternam: presencial ter e qui, depois seg, qua e sex. Nos dias presenciais, bike de 15 km na ida e na volta e treino ao meio-dia; a bike conta como trabalho, que vai até 18h. Em casa, treino às 17h. Toque para trocar se a semana estiver invertida.</p>
     </section>
     ${pushSection(standalone)}
     <section class="form">

@@ -10,8 +10,10 @@ e *A Sociedade do Cansaço*.
   Num dia caótico, um link troca a agenda pelas 3 Âncoras.
 - **cat-modoro**: timer de foco (60/15) no Deep Work e nos Estudos.
 - **Duas semanas alternadas** (`WEEKS` em `js/routine.js`): uma com presencial na terça e na quinta, a outra na segunda,
-  quarta e sexta. Dia presencial tem bike de 15 km na ida e na volta e treino ao meio-dia; em casa, treino às 16:30.
-  O treino de cada dia da semana é o mesmo nas duas (perna sempre na quarta). English Club seg, ter e qui às 19h; Futsal ter às 21h.
+  quarta e sexta. Dia útil: acordar 06:30, café em família 07–08, trabalho 08–12 e 14–17, jantar em família 20–21, dormir 22:00;
+  17–20 e 21–22 são para evoluir (treino, estudos, English Club, leitura). Dia presencial tem bike de 15 km na ida
+  e na volta, contada como trabalho (o dia vai até 18h), e treino ao meio-dia; em casa, treino às 17h.
+  O treino de cada dia da semana é o mesmo nas duas (perna sempre na quarta). English Club seg, ter e qui às 19h; Futsal ter às 21h (exceção: dorme mais tarde e a quarta começa às 07:00).
   Em Ajustes dá para inverter a semana atual. Feriados nacionais em dia útil seguem a rotina de sábado; dá para marcar ou desmarcar à mão.
 - **Ajustes**: horário de acordar (desloca a semana inteira), avisos e a chave do assistente.
 

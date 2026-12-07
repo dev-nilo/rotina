@@ -7,8 +7,11 @@
 // Horários de relógio para quem acorda 06:30 (ver buildSchedule).
 // Passos são ações concretas, no máximo 3; blocos de lazer, família, culto e jogos não têm passos.
 const AVISA = true;
-const WAKE = ["wake", "06:30", "07:10", "Início", ["Água e 10 min de sol", "Mobilidade + 60 s num pé só", "5 min de respiração e ler 1 ideia"], AVISA];
-const FOOD = ["food", "07:10", "08:00", "Café da manhã", ["30 g de proteína", "Café só no Deep Work"]];
+
+// Dias úteis: dormir 22:00–06:30, café e jantar em família, trabalho 08–12 e 14–17
+// (no presencial a bike conta como trabalho e o dia vai até 18h) e o resto para evoluir.
+const WAKE = ["wake", "06:30", "07:00", "Início", ["Água e 10 min de sol", "Mobilidade + 60 s num pé só", "5 min de respiração e ler 1 ideia"], AVISA];
+const BREAKFAST = ["food", "07:00", "08:00", "Café em família", ["30 g de proteína", "Celular fora da mesa", "Café só no Deep Work"], AVISA];
 const DEEP_STEPS = ["Celular em outro cômodo", "10 min no papel: lembrar e modelar", "50 min na prioridade"];
 const CONTROLLED_STEPS = ["Tarefas planejadas, uma de cada vez", "Mensagens só às 11:30"];
 /** A manhã de trabalho: 1 hora de Deep Work a partir de `from`, depois Trabalho controlado até `to`. */
@@ -20,39 +23,34 @@ const deepMorning = (from, to = "11:30") => {
     ["controlled", mid, to, "Trabalho controlado", CONTROLLED_STEPS, AVISA],
   ];
 };
-const DEEP = deepMorning("08:00");
 const TRIAGE = ["triage", "11:30", "12:00", "Mensagens", ["Responder tudo de uma vez", "Menos de 2 min: resolver já", "Fechar todas as abas"], AVISA];
-const LUNCH = ["lunch", "12:00", "13:30", "Almoço", ["Proteína e vegetais", "15 min de sol, sem fone"]];
-const VALLEY = ["valley", "13:30", "15:00", "Operacional", ["Reuniões e tarefas mecânicas", "Critérios escritos antes de decidir", "Pausa de 3 s antes de responder"]];
-const EXEC = ["exec", "15:00", "17:00", "Trabalho controlado", ["Fazer o planejado", "16:15: prioridade de amanhã", "Deixar só esse arquivo aberto"]];
+const LUNCH = ["lunch", "12:00", "14:00", "Almoço", ["Proteína e vegetais", "15 min de sol, sem fone", "20 min de NSDR"]];
+const VALLEY = ["valley", "14:00", "15:00", "Operacional", ["Reuniões e tarefas mecânicas", "Critérios escritos antes de decidir", "Pausa de 3 s antes de responder"], AVISA];
+const exec = (to) => ["exec", "15:00", to, "Trabalho controlado", ["Fazer o planejado", "16:15: prioridade de amanhã", "Deixar só esse arquivo aberto"]];
 /** Treino do fim de semana, no fim da tarde. */
 const train = (kind, steps) => ["train", "17:15", "18:30", `Treino · ${kind}`, steps, AVISA];
 const SUNSET = ["sunset", "21:00", "22:30", "Desacelerar", ["Luz baixa e indireta", "Sem telas", "Leitura de ficção"], AVISA];
 
-// Dia em casa: treino das 16:30 às 17:30, logo depois do Trabalho controlado da tarde.
-const EXEC_HOME = ["exec", "15:00", "16:30", "Trabalho controlado", ["Fazer o planejado", "16:15: prioridade de amanhã", "Deixar só esse arquivo aberto"]];
-const HOME_DAY = [WAKE, FOOD, ...DEEP, TRIAGE, LUNCH, VALLEY, EXEC_HOME];
-const trainHome = (kind, steps) => ["train", "16:30", "17:30", `Treino · ${kind}`, steps, AVISA];
+/** Na quarta, depois do Futsal, não há Início: acorda às 07:00 direto para o café. */
+const morning = (wd) => (wd === 3 ? [BREAKFAST] : [WAKE, BREAKFAST]);
 
-// Dia presencial: 15 km de bike na ida e na volta, treino do meio-dia à uma.
-const BIKE_TO = ["bike", "07:20", "08:05", "Bike · ida 15 km", ["Ritmo de conversa", "Garrafa de água cheia"], AVISA];
-const BIKE_BACK = ["bike2", "17:00", "17:45", "Bike · volta 15 km", ["Ritmo leve", "Lanche ao chegar"], AVISA];
-const officeDay = (kind, steps, { lateWake = false } = {}) => [
-  ...(lateWake
-    ? [["wake", "07:00", "07:15", "Início", ["Água e 10 min de sol", "Mobilidade 5 min"], AVISA],
-       ["food", "07:15", "07:35", "Café da manhã", ["30 g de proteína"]],
-       ["bike", "07:35", "08:20", "Bike · ida 15 km", BIKE_TO[4], AVISA],
-       ...deepMorning("08:20")]
-    : [["wake", "06:30", "06:55", "Início", ["Água e 10 min de sol", "Mobilidade + 60 s num pé só"], AVISA],
-       ["food", "06:55", "07:20", "Café da manhã", ["30 g de proteína"]],
-       BIKE_TO,
-       ...deepMorning("08:05")]),
+// Dia em casa: treino das 17h às 18h, logo depois do trabalho.
+const homeDay = (wd, kind, steps) => [
+  ...morning(wd), ...deepMorning("08:00"), TRIAGE, LUNCH, VALLEY, exec("17:00"),
+  ["train", "17:00", "18:00", `Treino · ${kind}`, steps, AVISA],
+];
+
+// Dia presencial: 15 km de bike na ida e na volta, contados como trabalho (até 18h); treino do meio-dia à uma.
+const officeDay = (wd, kind, steps) => [
+  ...morning(wd),
+  ["bike", "08:00", "08:45", "Bike · ida 15 km", ["Ritmo de conversa", "Garrafa de água cheia"], AVISA],
+  ...deepMorning("08:45"),
   TRIAGE,
   ["train", "12:00", "13:00", `Treino · ${kind}`, steps, AVISA],
-  ["lunch", "13:00", "13:45", "Almoço", ["Marmita: proteína e carboidrato"]],
-  ["valley", "13:45", "15:00", "Operacional", VALLEY[4]],
-  EXEC,
-  BIKE_BACK,
+  ["lunch", "13:00", "14:00", "Almoço", ["Marmita: proteína e carboidrato", "15 min de sol, sem fone"]],
+  VALLEY,
+  exec("17:15"),
+  ["bike2", "17:15", "18:00", "Bike · volta 15 km", ["Ritmo leve", "Lanche ao chegar"], AVISA],
 ];
 
 // O treino de cada dia da semana é o mesmo nas duas semanas; muda só o horário e a bike.
@@ -65,31 +63,29 @@ const TRAIN = {
   5: ["Ombro e braço", ["Desenvolvimento 3×8–12", "Elevação lateral 4×12–20", "Rosca + tríceps 3×10–12"]],
 };
 
+const STUDY_STEPS = ["Celular em outro cômodo", "Uma só coisa para evoluir", "Praticar e se testar, sem reler"];
 const ENGLISH = ["english", "19:00", "20:00", "English Club", [], AVISA];
-const AFTER_ENGLISH = ["free", "20:00", "21:00", "Vida pessoal", []];
-/** A noite de cada dia útil: English Club na seg, ter e qui; Futsal na terça às 21h. */
-const evening = (weekday, from) => ({
-  1: [["tribe", from, "19:00", "Vida pessoal", []], ENGLISH, AFTER_ENGLISH, SUNSET],
-  2: [["tribe", from, "19:00", "Vida pessoal", ["Jantar com carboidrato antes do English"]], ENGLISH,
-      ["free", "20:00", "21:00", "Pré-jogo", []],
+const DINNER = ["dinner", "20:00", "21:00", "Jantar em família", [], AVISA];
+const READ = ["sunset", "21:00", "22:00", "Leitura", ["Luz baixa, sem telas", "Livro no papel", "Deitar às 22:00"], AVISA];
+
+/**
+ * A noite de cada dia útil, das 18h às 22h: estudos, English Club na seg, ter e qui,
+ * jantar em família e leitura. Na terça, Futsal às 21h no lugar da leitura.
+ */
+const evening = (wd) => {
+  const english = [1, 2, 4].includes(wd);
+  const study = ["study", "18:00", english ? "19:00" : "20:00", "Estudos", STUDY_STEPS, AVISA];
+  if (wd === 2) {
+    return [study, ENGLISH,
+      ["dinner", "20:00", "21:00", "Jantar em família", ["Prato leve: jogo às 21h"], AVISA],
       ["futsal", "21:00", "23:00", "Futsal", [], AVISA],
-      ["sunset", "23:00", "23:45", "Desacelerar", ["Banho morno", "5 min de respiração lenta", "Dormir"], AVISA]],
-  3: [["tribe", from, "21:00", "Vida pessoal", []], SUNSET],
-  4: [["tribe", from, "19:00", "Vida pessoal", []], ENGLISH, AFTER_ENGLISH, SUNSET],
-  5: [["tribe", from, "21:00", "Vida pessoal", []], SUNSET],
-})[weekday];
+      ["sunset", "23:00", "23:45", "Desacelerar", ["Banho morno", "5 min de respiração lenta", "Dormir"], AVISA]];
+  }
+  return [study, ...(english ? [ENGLISH] : []), DINNER, READ];
+};
 
-// Quarta em casa, depois do Futsal: 45 min a mais de sono, Início curto e NSDR no almoço.
-const HOME_WEDNESDAY = [
-  ["wake", "07:15", "07:35", "Início", ["Água e 10 min de sol", "Mobilidade 5 min"], AVISA],
-  ["food", "07:35", "08:00", "Café da manhã", FOOD[4]],
-  ...DEEP, TRIAGE,
-  ["lunch", "12:00", "13:30", "Almoço", [...LUNCH[4], "20 min de NSDR"]],
-  VALLEY, EXEC_HOME,
-];
-
-const home = (wd) => [...(wd === 3 ? HOME_WEDNESDAY : HOME_DAY), trainHome(...TRAIN[wd]), ...evening(wd, "17:30")];
-const office = (wd) => [...officeDay(...TRAIN[wd], { lateWake: wd === 3 }), ...evening(wd, "17:45")];
+const home = (wd) => [...homeDay(wd, ...TRAIN[wd]), ...evening(wd)];
+const office = (wd) => [...officeDay(wd, ...TRAIN[wd]), ...evening(wd)];
 
 const SUNDAY = [
   ["wake", "07:15", "08:00", "Início", ["Água e 10 min de sol", "Silêncio e oração", "Café rápido"], AVISA],
@@ -204,7 +200,7 @@ export const PRINCIPLES = [
   {
     book: "Outlive", author: "Peter Attia",
     idea: "Viver mais e melhor depende de força, capacidade aeróbica, estabilidade e sono, muito antes de remédios.",
-    practice: "Força, zona 2 e VO2 máx na semana, proteína em toda refeição e 8h de sono.",
+    practice: "Força, zona 2 e VO2 máx na semana, proteína em toda refeição e 8h30 de sono (22:00–06:30).",
   },
   {
     book: "Determined", author: "Robert Sapolsky",
@@ -218,8 +214,8 @@ export const PRINCIPLES = [
   },
 ];
 
-/** 16h acordado, 8h de sono. */
-export const AWAKE_SPAN = 16 * 60;
+/** 15h30 acordado, 8h30 de sono (22:00–06:30). */
+export const AWAKE_SPAN = 15.5 * 60;
 
 /** Minutos entre dois horários do relógio, sempre entre 0 e 1439. */
 export function minutesBetween(from, to) {
